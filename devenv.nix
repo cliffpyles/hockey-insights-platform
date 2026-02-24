@@ -20,5 +20,5 @@
 
   dotenv.enable = true;
 
-  processes.mlflow.exec = "uv run mlflow server --host 127.0.0.1 --port 5000";
+  processes.mlflow.exec = "./scripts/dev/mlflow.sh";
 }
