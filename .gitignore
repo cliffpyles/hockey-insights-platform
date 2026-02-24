@@ -32,6 +32,7 @@ Thumbs.db
 
 # devenv
 .devenv/
+.devenv.flake.nix
 devenv.local.nix
 
 # MLflow
