@@ -18,6 +18,7 @@
     echo "💡 Run 'uv venv' to create a virtual environment if needed."
   '';
 
-  # You can configure processes here to be run with `devenv up`
-  # processes.example.exec = "echo 'Replace me with a real service!' && sleep 3600";
+  env.MLFLOW_TRACKING_URI = "http://127.0.0.1:5000";
+
+  processes.mlflow.exec = "uv run mlflow server --host 127.0.0.1 --port 5000";
 }

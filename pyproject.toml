@@ -1,0 +1,9 @@
+[project]
+name = "hockey-insights-platform"
+version = "0.1.0"
+description = "A platform for hockey video analysis, puck tracking, and insights generation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mlflow",
+]

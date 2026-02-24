@@ -31,3 +31,7 @@ Thumbs.db
 # devenv
 .devenv/
 devenv.local.nix
+
+# MLflow
+mlruns/
+mlruns.db
