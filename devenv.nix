@@ -18,7 +18,7 @@
     echo "💡 Run 'uv venv' to create a virtual environment if needed."
   '';
 
-  env.MLFLOW_TRACKING_URI = "http://127.0.0.1:5000";
+  dotenv.enable = true;
 
   processes.mlflow.exec = "uv run mlflow server --host 127.0.0.1 --port 5000";
 }

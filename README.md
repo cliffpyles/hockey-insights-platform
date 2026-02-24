@@ -16,6 +16,16 @@ This project uses [devenv](https://devenv.sh/) and direnv for a reproducible dev
 
 You will then automatically enter the environment which includes Python 3.11 and `uv`.
 
+## Environment Variables
+
+Copy the example environment file to `.env` to configure the application:
+
+```bash
+cp .env.example .env
+```
+
+`devenv` will automatically load variables from `.env` when you enter the directory or run background services.
+
 ## Background Services
 
 If you define processes in `devenv.nix` (like a database or Redis), you can run them with:
