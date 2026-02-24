@@ -1,0 +1,36 @@
+# Hockey Insights Platform
+
+A platform for hockey video analysis, puck tracking, and insights generation.
+
+## Development Setup
+
+This project uses [devenv](https://devenv.sh/) and direnv for a reproducible development environment, background services, and native toolchains.
+
+1. Ensure you have [Nix](https://nixos.org/download) installed with Flakes enabled.
+2. (Recommended) Install the `devenv` CLI globally: `nix profile install --accept-flake-config github:cachix/devenv/latest`
+3. Ensure you have [direnv](https://direnv.net/) installed and hooked into your shell.
+4. Allow the `.envrc` by running:
+   ```bash
+   direnv allow
+   ```
+
+You will then automatically enter the environment which includes Python 3.11 and `uv`.
+
+## Background Services
+
+If you define processes in `devenv.nix` (like a database or Redis), you can run them with:
+
+```bash
+devenv up
+```
+
+## Virtual Environment
+
+To use `uv` and Python packages, you can create a virtual environment in the project directory:
+
+```bash
+uv venv
+source .venv/bin/activate
+# Install dependencies like torch, diffsynth, etc.
+# uv pip install -r requirements.txt
+```
