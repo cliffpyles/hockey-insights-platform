@@ -18,4 +18,6 @@ if [ "$HOST" = "$PORT" ]; then
 fi
 
 echo "Starting MLflow tracking server on $HOST:$PORT..."
-uv run mlflow server --host "$HOST" --port "$PORT"
+# Use SQLite backend (required for AI Gateway secrets/API keys; file-based store not supported)
+uv run mlflow server --host "$HOST" --port "$PORT" \
+  --backend-store-uri "${MLFLOW_BACKEND_STORE_URI:-sqlite:///./mlflow.db}"

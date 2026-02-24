@@ -45,6 +45,8 @@ devenv shell -- seed
 
 Resources are defined in `scripts/dev/seed_resources.yaml`. API keys are read from env vars (see `.env.example`). Ollama is the default with fallback to Gemini → Anthropic → OpenAI. Supports experiments, gateway (secrets, model definitions, endpoints), and prompts. The operation is idempotent—running it multiple times is safe.
 
+**Gateway API keys:** Set `MLFLOW_CRYPTO_KEK_PASSPHRASE` in `.env` before starting the server; the gateway requires it for encrypting secrets. The server uses a SQL backend (SQLite by default) which is required for the gateway. If the API Keys tab shows "An error occurred while rendering this component" when clicking a key, delete `mlflow.db`, restart the server, and re-run the seed script to recreate secrets with the correct format.
+
 ## Virtual Environment
 
 To use `uv` and Python packages, you can create a virtual environment in the project directory:

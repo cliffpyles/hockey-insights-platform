@@ -8,6 +8,7 @@ YAML config. API keys are read from env vars. Supports Ollama (local, no API key
 
 from __future__ import annotations
 
+import getpass
 import os
 import sys
 import time
@@ -80,6 +81,10 @@ def seed_experiments(base_url: str, config: dict, client) -> None:
 
 def seed_gateway_secrets(base_url: str, secrets: list, client) -> dict[str, str]:
     """Create gateway secrets, return name -> secret_id mapping."""
+    try:
+        created_by = getpass.getuser()
+    except (KeyError, OSError):
+        created_by = "seed"
     result = {}
     api_base = f"{base_url.rstrip('/')}/api/3.0/mlflow/gateway"
 
@@ -110,8 +115,10 @@ def seed_gateway_secrets(base_url: str, secrets: list, client) -> dict[str, str]
                     create_url = f"{api_base}/secrets/create"
                     payload = {
                         "secret_name": name,
-                        "secret_value": [{"key": "api_key", "value": placeholder}],
+                        "secret_value": {"api_key": placeholder},
                         "provider": provider,
+                        "auth_config": {},
+                        "created_by": created_by,
                     }
                     resp = client.post(create_url, json=payload)
                     resp.raise_for_status()
@@ -154,8 +161,10 @@ def seed_gateway_secrets(base_url: str, secrets: list, client) -> dict[str, str]
             create_url = f"{api_base}/secrets/create"
             payload = {
                 "secret_name": name,
-                "secret_value": [{"key": "api_key", "value": api_key}],
+                "secret_value": {"api_key": api_key},
                 "provider": provider,
+                "auth_config": {},
+                "created_by": created_by,
             }
             resp = client.post(create_url, json=payload)
             resp.raise_for_status()
@@ -290,19 +299,41 @@ def seed_gateway_endpoints(
             print(f"  Skipping endpoint '{name}' (no model definitions available)")
             continue
 
+        usage_tracking = ep.get("usage_tracking", False)
+
         # Check if endpoint already exists
         endpoint_exists = False
+        existing_endpoint = None
         try:
             list_url = f"{api_base}/endpoints/list"
             resp = client.get(list_url)
             if resp.status_code == 200:
                 data = resp.json()
-                endpoint_exists = any(e.get("name") == name for e in data.get("endpoints", []))
+                for e in data.get("endpoints", []):
+                    if e.get("name") == name:
+                        endpoint_exists = True
+                        existing_endpoint = e
+                        break
                 if endpoint_exists:
                     print(f"  Endpoint exists: {name}")
         except Exception:
             pass
+
         if endpoint_exists:
+            # Update usage_tracking if requested and different from current
+            if usage_tracking and not existing_endpoint.get("usage_tracking"):
+                try:
+                    update_url = f"{api_base}/endpoints/update"
+                    update_payload = {"usage_tracking": True}
+                    if existing_endpoint.get("endpoint_id"):
+                        update_payload["endpoint_id"] = existing_endpoint["endpoint_id"]
+                    else:
+                        update_payload["name"] = name
+                    resp = client.post(update_url, json=update_payload)
+                    resp.raise_for_status()
+                    print(f"  Updated endpoint {name}: enabled usage tracking")
+                except Exception as e:
+                    print(f"  Warning: could not update usage tracking for '{name}': {e}", file=sys.stderr)
             continue
 
         try:
@@ -317,6 +348,8 @@ def seed_gateway_endpoints(
                     "strategy": "SEQUENTIAL",
                     "max_attempts": len(model_configs_payload),
                 }
+            if usage_tracking:
+                payload["usage_tracking"] = True
             resp = client.post(create_url, json=payload)
             resp.raise_for_status()
             print(f"  Created endpoint: {name}")

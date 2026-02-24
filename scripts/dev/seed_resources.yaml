@@ -56,6 +56,7 @@ gateway:
       secret_name: openai-default
   endpoints:
     - name: chat
+      usage_tracking: true
       model_configs:
         - model_definition_name: ollama-llama
           linkage_type: PRIMARY
@@ -69,6 +70,7 @@ gateway:
           linkage_type: FALLBACK
           fallback_order: 3
     - name: embeddings
+      usage_tracking: true
       model_configs:
         - model_definition_name: ollama-embed
           linkage_type: PRIMARY
