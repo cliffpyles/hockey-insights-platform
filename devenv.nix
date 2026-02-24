@@ -21,4 +21,9 @@
   dotenv.enable = true;
 
   processes.mlflow.exec = "./scripts/dev/mlflow.sh";
+
+  scripts.seed = {
+    exec = "./scripts/dev/seed.sh";
+    description = "Seed default resources for development (run after devenv up)";
+  };
 }

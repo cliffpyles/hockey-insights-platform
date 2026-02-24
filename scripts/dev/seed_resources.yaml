@@ -1,0 +1,80 @@
+# Default resources for development environments.
+# All sections are optional. API keys are read from env vars (see .env.example).
+# Ollama is supported as a local provider with no API key.
+# Fallback order: Ollama (default) → Gemini → Anthropic → OpenAI
+# Models updated February 2026.
+
+experiments:
+  - nhl-insights
+  - nhl-encyclopedia
+  - nhl-stats
+
+gateway:
+  secrets:
+    - name: ollama-default
+      provider: ollama
+      # No env_var - placeholder secret for local Ollama (Gateway requires secret_id)
+    - name: openai-default
+      provider: openai
+      env_var: OPENAI_API_KEY
+    - name: anthropic-default
+      provider: anthropic
+      env_var: ANTHROPIC_API_KEY
+    - name: google-default
+      provider: google
+      env_var: GOOGLE_API_KEY
+  model_definitions:
+    # Chat models (Ollama uses placeholder secret - no API key needed for local)
+    - name: ollama-llama
+      provider: ollama
+      model_name: llama3.3
+      secret_name: ollama-default
+    - name: gemini-flash
+      provider: google
+      model_name: gemini-3-flash-preview
+      secret_name: google-default
+    - name: anthropic-claude
+      provider: anthropic
+      model_name: claude-sonnet-4-6
+      secret_name: anthropic-default
+    - name: openai-gpt
+      provider: openai
+      model_name: gpt-5.2
+      secret_name: openai-default
+    # Embedding models
+    - name: ollama-embed
+      provider: ollama
+      model_name: nomic-embed-text-v2-moe
+      secret_name: ollama-default
+    - name: gemini-embed
+      provider: google
+      model_name: gemini-embedding-001
+      secret_name: google-default
+    - name: openai-embed
+      provider: openai
+      model_name: text-embedding-3-large
+      secret_name: openai-default
+  endpoints:
+    - name: chat
+      model_configs:
+        - model_definition_name: ollama-llama
+          linkage_type: PRIMARY
+        - model_definition_name: gemini-flash
+          linkage_type: FALLBACK
+          fallback_order: 1
+        - model_definition_name: anthropic-claude
+          linkage_type: FALLBACK
+          fallback_order: 2
+        - model_definition_name: openai-gpt
+          linkage_type: FALLBACK
+          fallback_order: 3
+    - name: embeddings
+      model_configs:
+        - model_definition_name: ollama-embed
+          linkage_type: PRIMARY
+        - model_definition_name: gemini-embed
+          linkage_type: FALLBACK
+          fallback_order: 1
+        - model_definition_name: openai-embed
+          linkage_type: FALLBACK
+          fallback_order: 2

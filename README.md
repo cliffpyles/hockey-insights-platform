@@ -34,6 +34,17 @@ If you define processes in `devenv.nix` (like a database or Redis), you can run 
 devenv up
 ```
 
+## Development Seed
+
+To add default resources (experiments, gateway secrets, model definitions, endpoints) and apply dev-only server changes, run the seed script after the MLflow server is up:
+
+```bash
+devenv shell -- seed
+# or: ./scripts/dev/seed.sh
+```
+
+Resources are defined in `scripts/dev/seed_resources.yaml`. API keys are read from env vars (see `.env.example`). Ollama is the default with fallback to Gemini → Anthropic → OpenAI. The operation is idempotent—running it multiple times is safe.
+
 ## Virtual Environment
 
 To use `uv` and Python packages, you can create a virtual environment in the project directory:
