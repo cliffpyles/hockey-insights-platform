@@ -328,6 +328,48 @@ def seed_gateway_endpoints(
                 print(f"  Warning: could not create endpoint '{name}': {e}", file=sys.stderr)
 
 
+def seed_prompts(base_url: str, prompts: list) -> None:
+    """Register prompts from config using mlflow.genai (Python SDK)."""
+    try:
+        import mlflow.genai
+    except ImportError:
+        print("  Warning: mlflow[genai] required for prompts; skipping", file=sys.stderr)
+        return
+
+    # SDK uses MLFLOW_TRACKING_URI
+    os.environ["MLFLOW_TRACKING_URI"] = base_url
+
+    for p in prompts:
+        name = p.get("name")
+        template = p.get("template")
+        commit_message = p.get("commit_message", "")
+
+        if not name or not template:
+            continue
+
+        try:
+            results = mlflow.genai.search_prompts(
+                filter_string=f'name = "{name}"',
+                max_results=1,
+            )
+            if results:
+                print(f"  Prompt exists: {name}")
+                continue
+        except Exception as e:
+            print(f"  Warning: could not check prompt '{name}': {e}", file=sys.stderr)
+            continue
+
+        try:
+            mlflow.genai.register_prompt(
+                name=name,
+                template=template.strip(),
+                commit_message=commit_message or None,
+            )
+            print(f"  Created prompt: {name}")
+        except Exception as e:
+            print(f"  Warning: could not create prompt '{name}': {e}", file=sys.stderr)
+
+
 def main() -> None:
     try:
         import httpx
@@ -364,6 +406,11 @@ def main() -> None:
 
             endpoints = gateway.get("endpoints") or []
             seed_gateway_endpoints(base_url, endpoints, model_def_ids, client)
+
+        # Prompts (uses Python SDK)
+        if config.get("prompts"):
+            print("Seeding prompts...")
+            seed_prompts(base_url, config.get("prompts"))
 
 
 if __name__ == "__main__":

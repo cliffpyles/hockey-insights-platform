@@ -43,7 +43,7 @@ devenv shell -- seed
 # or: ./scripts/dev/seed.sh
 ```
 
-Resources are defined in `scripts/dev/seed_resources.yaml`. API keys are read from env vars (see `.env.example`). Ollama is the default with fallback to Gemini → Anthropic → OpenAI. The operation is idempotent—running it multiple times is safe.
+Resources are defined in `scripts/dev/seed_resources.yaml`. API keys are read from env vars (see `.env.example`). Ollama is the default with fallback to Gemini → Anthropic → OpenAI. Supports experiments, gateway (secrets, model definitions, endpoints), and prompts. The operation is idempotent—running it multiple times is safe.
 
 ## Virtual Environment
 

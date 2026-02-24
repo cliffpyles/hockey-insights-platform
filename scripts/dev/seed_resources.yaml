@@ -78,3 +78,148 @@ gateway:
         - model_definition_name: openai-embed
           linkage_type: FALLBACK
           fallback_order: 2
+
+prompts:
+  # Summarization & recap
+  - name: hockey-summary
+    template: |
+      Summarize this hockey play in 2-3 sentences. Focus on key actions and outcomes.
+
+      Play description: {{ play_description }}
+    commit_message: Initial hockey summary prompt
+  - name: hockey-game-recap
+    template: |
+      Write a brief game recap (3-5 paragraphs) covering the key moments, score progression, and standout performances.
+
+      Game data: {{ game_data }}
+      Final score: {{ final_score }}
+    commit_message: Full game recap
+  - name: hockey-highlight-caption
+    template: |
+      Write a short, punchy caption for this hockey highlight suitable for social media (under 280 characters).
+
+      Highlight: {{ highlight_description }}
+    commit_message: Social media highlight caption
+
+  # Insights & analysis
+  - name: hockey-insight
+    template: |
+      Generate an insight about this hockey game or play.
+
+      Context: {{ context }}
+      Question: {{ question }}
+    commit_message: Initial hockey insight prompt
+  - name: hockey-tactical-analysis
+    template: |
+      Analyze the tactical aspects of this play. Discuss positioning, movement patterns, and what made it effective or ineffective.
+
+      Play description: {{ play_description }}
+      Formation/context: {{ formation_context }}
+    commit_message: Tactical play analysis
+  - name: hockey-player-evaluation
+    template: |
+      Evaluate the player's performance in this sequence. Consider skating, puck handling, decision-making, and impact on the play.
+
+      Player: {{ player_name }}
+      Sequence: {{ sequence_description }}
+    commit_message: Player performance evaluation
+
+  # Puck tracking & movement
+  - name: hockey-puck-trajectory
+    template: |
+      Describe the puck movement and trajectory in this sequence. Note speed changes, deflections, and key touch points.
+
+      Tracking data/description: {{ tracking_data }}
+    commit_message: Puck trajectory description
+  - name: hockey-zone-analysis
+    template: |
+      Analyze puck possession and zone entries/exits. Identify which team controlled play and key transition moments.
+
+      Play-by-play or tracking data: {{ play_data }}
+    commit_message: Zone and possession analysis
+
+  # General hockey Q&A & information
+  - name: hockey-general-question
+    template: |
+      Answer this general hockey question in a practical, helpful way. You don't need to be exhaustive—focus on what's useful.
+
+      Question: {{ question }}
+    commit_message: General hockey questions
+  - name: hockey-basics
+    template: |
+      Explain the basics of {{ topic }} for someone who wants a practical understanding. Keep it clear and avoid unnecessary jargon.
+    commit_message: Hockey basics for beginners
+  - name: hockey-rule-lookup
+    template: |
+      What's the rule about {{ topic }}? Give a straightforward explanation with the key points.
+    commit_message: Rule lookup
+  - name: hockey-tips
+    template: |
+      Provide practical tips for {{ topic }}. Focus on actionable advice that someone could use right away.
+    commit_message: Practical hockey tips
+  - name: hockey-how-to
+    template: |
+      How do I {{ task }}? Give step-by-step guidance that's easy to follow.
+    commit_message: How-to guidance
+  - name: hockey-trivia
+    template: |
+      Answer this hockey trivia or history question. It's fine if your knowledge isn't perfectly current—note that if relevant.
+
+      Question: {{ question }}
+    commit_message: Hockey trivia and history
+
+  # Q&A & explanation
+  - name: hockey-qa
+    template: |
+      Answer this hockey-related question based on the provided context. Be accurate and cite specific details when relevant.
+
+      Context: {{ context }}
+      Question: {{ question }}
+    commit_message: Contextual Q&A
+  - name: hockey-explain
+    template: |
+      Explain this hockey concept, rule, or play in clear terms suitable for {{ audience }}.
+
+      Topic: {{ topic }}
+    commit_message: Explanatory content
+  - name: hockey-terminology
+    template: |
+      Define and explain these hockey terms: {{ terms }}. Provide concise definitions with an example of each in context.
+    commit_message: Terminology definitions
+
+  # Content generation
+  - name: hockey-broadcast-commentary
+    template: |
+      Write broadcast-style commentary for this moment as it would be called live. Match the energy level: {{ energy_level }}.
+
+      Moment: {{ moment_description }}
+    commit_message: Broadcast commentary
+  - name: hockey-caption-accessible
+    template: |
+      Write an accessible caption describing this hockey moment for viewers who cannot see the video. Be descriptive about positions, movements, and outcomes.
+
+      Video moment: {{ moment_description }}
+    commit_message: Accessible video caption
+
+  # Extraction & classification
+  - name: hockey-event-extract
+    template: |
+      Extract structured information from this play description. Identify: event type, players involved, zone, outcome, and key timestamps if mentioned.
+
+      Play description: {{ play_description }}
+    commit_message: Event extraction
+  - name: hockey-play-classify
+    template: |
+      Classify this play into one or more categories (e.g., goal, save, turnover, zone entry, power play, etc.). Provide the category and a brief justification.
+
+      Play: {{ play_description }}
+    commit_message: Play classification
+
+  # Comparison & contrast
+  - name: hockey-compare
+    template: |
+      Compare these two hockey elements. Highlight similarities, differences, and which might be preferable for {{ criteria }}.
+
+      Item A: {{ item_a }}
+      Item B: {{ item_b }}
+    commit_message: Comparison analysis
