@@ -20,8 +20,9 @@ gateway:
     - name: anthropic-default
       provider: anthropic
       env_var: ANTHROPIC_API_KEY
+    # LiteLLM (gateway backend) uses provider "gemini" for Google AI Studio
     - name: google-default
-      provider: google
+      provider: gemini
       env_var: GOOGLE_API_KEY
   model_definitions:
     # Chat models (Ollama uses placeholder secret - no API key needed for local)
@@ -30,7 +31,7 @@ gateway:
       model_name: llama3.3
       secret_name: ollama-default
     - name: gemini-flash
-      provider: google
+      provider: gemini
       model_name: gemini-3-flash-preview
       secret_name: google-default
     - name: anthropic-claude
@@ -47,7 +48,7 @@ gateway:
       model_name: nomic-embed-text-v2-moe
       secret_name: ollama-default
     - name: gemini-embed
-      provider: google
+      provider: gemini
       model_name: gemini-embedding-001
       secret_name: google-default
     - name: openai-embed
