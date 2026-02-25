@@ -26,4 +26,9 @@
     exec = "./scripts/dev/seed.sh";
     description = "Seed default resources for development (run after devenv up)";
   };
+
+  scripts.chatbot = {
+    exec = "uv run --project apps/chatbot streamlit run apps/chatbot/app.py --server.headless=true";
+    description = "Run Streamlit chatbot (MLflow gateway)";
+  };
 }

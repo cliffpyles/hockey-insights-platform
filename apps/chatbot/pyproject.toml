@@ -1,0 +1,10 @@
+[project]
+name = "chatbot"
+version = "0.1.0"
+description = "Streamlit chatbot powered by MLflow AI Gateway."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mlflow[genai]",
+    "streamlit",
+]
