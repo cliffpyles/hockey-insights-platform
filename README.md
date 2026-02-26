@@ -1,6 +1,8 @@
 # Hockey Insights Platform
 
-A platform for hockey video analysis, puck tracking, and insights generation.
+A platform for hockey insights: player improvement, franchise trends, trivia, coaching and leadership stats, and more.
+
+> **Status:** This project is in active development. It is not feature-complete or stable.
 
 ## Development Setup
 
@@ -57,3 +59,7 @@ source .venv/bin/activate
 # Install dependencies like torch, diffsynth, etc.
 # uv pip install -r requirements.txt
 ```
+
+## About
+
+Insights are derived from game footage (amateur and professional) and from exploring data provided by sources such as the NHL API and others. The types of insights offered are not fixed and will change over time based on user needs.
